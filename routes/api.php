@@ -153,6 +153,15 @@ Route::middleware('api.token')->group(function () {
         Route::post('/unsubmit-fenomena', [\App\Http\Controllers\FenomenaController::class, 'unsubmitFenomena']);
         Route::get('/get-monitoring', [\App\Http\Controllers\FenomenaController::class, 'getMonitoring']);
         Route::get('/get-index', [\App\Http\Controllers\FenomenaController::class, 'getIndex']);
+
+        // Orchestra AI Fenomena Routes
+        Route::prefix('orchestra')->group(function () {
+            Route::get('/regions', [\App\Http\Controllers\Api\OrchestraController::class, 'regions']);
+            Route::get('/data', [\App\Http\Controllers\Api\OrchestraController::class, 'data']);
+            Route::get('/summary', [\App\Http\Controllers\Api\OrchestraController::class, 'summary']);
+            Route::post('/analyze', [\App\Http\Controllers\Api\OrchestraController::class, 'analyze']);
+            Route::delete('/reset', [\App\Http\Controllers\Api\OrchestraController::class, 'reset']);
+        });
     });
 });
 

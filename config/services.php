@@ -45,4 +45,20 @@ return [
     ],
 
     'nuxt_url' => env('NUXT_URL', 'http://localhost:3000'),
+
+    'gemini' => [
+        'api_key' => env('GEMINI_API_KEY'),
+        'model' => env('GEMINI_MODEL', 'gemini-3.5-flash-lite'),
+        'base_url' => env('GEMINI_API_BASE_URL'),
+        'timeout' => (int) env('GEMINI_TIMEOUT', 90),
+    ],
+
+    'orchestra' => [
+        'daily_limit_full' => (int) env('ORCHESTRA_DAILY_LIMIT_FULL', 1),
+        'daily_limit_single' => (int) env('ORCHESTRA_DAILY_LIMIT_SINGLE', 10),
+        'unlimited_users' => array_values(array_filter(array_map(
+            fn ($item) => strtolower(trim($item)),
+            explode(',', (string) env('ORCHESTRA_UNLIMITED_USERS', 'rifqi.mubarak'))
+        ))),
+    ],
 ];
